@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fffdf8;
+  --color-ink: #2b3252;
+  --color-brand: #2f6bff;
+  --color-brand-dark: #1f55e0;
+  --color-amber: #ffc247;
+  --color-line: #ece6d8;
+  --color-pink: #ff6b6b;
+  --color-mint: #2ec4a6;
+  --color-sky: #5ec8ff;
+  --color-orange: #ff9f43;
+  --color-lilac: #b58cff;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+  @apply text-ink font-sans antialiased;
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(520px 380px at 8% -4%, rgba(94, 200, 255, .22), transparent 70%),
+    radial-gradient(520px 420px at 96% 6%, rgba(255, 194, 71, .24), transparent 70%),
+    radial-gradient(480px 380px at 70% 60%, rgba(181, 140, 255, .12), transparent 70%);
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-5 py-2 text-sm font-semibold text-ink transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand; box-shadow: 0 2px 6px rgba(43, 50, 82, .06); }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 18px -8px rgba(43, 50, 82, .25); }
+  .btn-primary { @apply border-transparent bg-brand text-white; box-shadow: 0 8px 18px -8px rgba(47, 107, 255, .7); }
+  .btn-pink { @apply border-transparent bg-pink text-white; box-shadow: 0 8px 18px -8px rgba(255, 107, 107, .8); }
+  .btn-ghost { @apply bg-white; }
+  .btn-danger { @apply border-transparent bg-red-500 text-white; }
+  .btn-sm { @apply px-3.5 py-1 text-xs; }
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-3 focus:outline-brand/20; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .panel { @apply rounded-3xl border border-line bg-white p-5; box-shadow: 0 14px 34px -18px rgba(47, 107, 255, .35); }
+  .alert-error { @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800; }
+  .alert-ok { @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800; }
+  .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold; }
+}
+
+/* Tabel (Organizer, Admin) */
+main .overflow-x-auto { border: 1px solid var(--color-line); border-radius: 20px; background: #fff; box-shadow: 0 14px 34px -22px rgba(47, 107, 255, .4); }
+table thead { background: rgba(47, 107, 255, .07); }
+table thead th { font-weight: 700; }
+
+/* Ornamen */
+.orn { position: absolute; pointer-events: none; }
+.float-a { animation: floaty 5s ease-in-out infinite; }
+.float-b { animation: floaty 6.5s ease-in-out -2s infinite; }
+.spin-slow { animation: spin 20s linear infinite; }
+@keyframes floaty { 50% { transform: translateY(-12px) rotate(8deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee > div { display: inline-block; animation: marquee 30s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Ubin kategori */
+.tile { @apply flex items-center gap-3 rounded-2xl border border-line bg-white px-3.5 py-3 text-left text-sm font-semibold cursor-pointer transition; box-shadow: 0 6px 16px -12px rgba(43, 50, 82, .4); }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -14px rgba(47, 107, 255, .5); }
+.tile.on { @apply border-brand bg-brand text-white; }
+.tile i { @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl text-xl not-italic; }
+
+/* Kartu event */
+.ecard { @apply relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white text-left transition duration-200; box-shadow: 0 12px 30px -20px rgba(43, 50, 82, .5); }
+.ecard:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -22px rgba(47, 107, 255, .55); }
+.ecard-img::before { content: ""; position: absolute; width: 130px; height: 130px; right: -34px; top: -44px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
+.ecard-img::after { content: ""; position: absolute; width: 80px; height: 80px; left: -22px; bottom: -28px; border-radius: 50%; background: rgba(255, 255, 255, .4); }
+.banner::before { content: ""; position: absolute; width: 280px; height: 280px; right: -60px; top: -100px; border-radius: 50%; background: rgba(255, 255, 255, .5); }
+.banner::after { content: ""; position: absolute; width: 170px; height: 170px; left: -40px; bottom: -60px; border-radius: 50%; border: 24px solid rgba(255, 255, 255, .5); }
+.emoji-big { filter: drop-shadow(0 8px 10px rgba(43, 50, 82, .18)); transform: rotate(-8deg); position: relative; z-index: 1; }
+.tk-stub { position: relative; padding-left: 20px; }
+.tk-stub::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 6px; background: var(--c, var(--color-brand)); border-radius: 99px; margin-left: 8px; }
+@media (min-width: 1024px) { .stagger > :nth-child(even) { margin-top: 22px; } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
